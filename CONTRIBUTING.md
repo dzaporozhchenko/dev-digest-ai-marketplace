@@ -72,6 +72,8 @@ Requires Node.js and Claude Code. Run from the repository root:
 
 ```bash
 node scripts/build-index.mjs
+node scripts/release.mjs
+node --test scripts/*.test.mjs
 claude plugin validate . --strict
 claude plugin validate ./plugins/<plugin-name> --strict
 ```
