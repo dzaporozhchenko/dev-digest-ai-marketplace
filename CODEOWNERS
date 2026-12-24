@@ -1,0 +1,18 @@
+# The last matching pattern wins. Replace the owner of a line with a team
+# (@org/team) once the repository belongs to an organization.
+
+*                                  @dzaporozhchenko
+
+# Supply chain: catalog, CI, release and security rules
+/.claude-plugin/                   @dzaporozhchenko
+/.github/                          @dzaporozhchenko
+/scripts/                          @dzaporozhchenko
+/docs/SECURITY.md                  @dzaporozhchenko
+/docs/RELEASES.md                  @dzaporozhchenko
+/CODEOWNERS                        @dzaporozhchenko
+
+# Plugins
+/plugins/engineering-paved-path/   @dzaporozhchenko
+/plugins/research-tools/           @dzaporozhchenko
+/plugins/architecture-review/      @dzaporozhchenko
+/plugins/sdd-engineering/          @dzaporozhchenko

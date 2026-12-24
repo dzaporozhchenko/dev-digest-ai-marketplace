@@ -1,0 +1,11 @@
+{
+  "name": "architecture-review",
+  "displayName": "Architecture Review",
+  "version": "0.1.0",
+  "description": "Reviews code changes against architectural boundaries and conventions.",
+  "author": {
+    "name": "Dmytro Zaporozhchenko"
+  },
+  "homepage": "https://github.com/dzaporozhchenko/dev-digest-ai-marketplace/tree/main/plugins/architecture-review",
+  "repository": "https://github.com/dzaporozhchenko/dev-digest-ai-marketplace"
+}

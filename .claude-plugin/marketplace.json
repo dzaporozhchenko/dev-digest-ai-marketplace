@@ -1,0 +1,30 @@
+{
+  "name": "dev-digest-ai",
+  "description": "Claude Code plugins for engineering conventions, research, architecture review and spec-driven development.",
+  "owner": {
+    "name": "Dmytro Zaporozhchenko",
+    "url": "https://github.com/dzaporozhchenko"
+  },
+  "plugins": [
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path",
+      "category": "engineering"
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools",
+      "category": "research"
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "category": "review"
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "category": "workflow"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "research-tools",
+  "displayName": "Research Tools",
+  "version": "0.1.0",
+  "description": "Tools for researching codebases, documentation and technical questions.",
+  "author": {
+    "name": "Dmytro Zaporozhchenko"
+  },
+  "homepage": "https://github.com/dzaporozhchenko/dev-digest-ai-marketplace/tree/main/plugins/research-tools",
+  "repository": "https://github.com/dzaporozhchenko/dev-digest-ai-marketplace"
+}

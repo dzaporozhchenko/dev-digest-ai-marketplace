@@ -1,0 +1,78 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CLAUDE_CODE_VERSION: 2.1.358
+  GITLEAKS_VERSION: 8.30.1
+  GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+
+jobs:
+  plugins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Check catalog consistency
+        run: node scripts/build-index.mjs
+
+      - name: Install Claude Code
+        run: npm install --global "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+
+      - name: Validate marketplace and plugins
+        run: |
+          claude plugin validate . --strict
+          for dir in plugins/*/; do
+            claude plugin validate "$dir" --strict
+          done
+
+      # Validation does not catch everything that breaks an install.
+      - name: Install every plugin
+        run: |
+          claude plugin marketplace add ./
+          marketplace=$(jq -r .name .claude-plugin/marketplace.json)
+          for dir in plugins/*/; do
+            claude plugin install "$(basename "$dir")@$marketplace"
+          done
+          claude plugin list
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Reject absolute user paths
+        run: |
+          if grep -rnE '(^|[^A-Za-z0-9._-])/(Users|home)/[A-Za-z0-9._-]+|[A-Za-z]:\\+Users\\' plugins .claude-plugin; then
+            echo "::error::Absolute paths found. Use \${CLAUDE_PLUGIN_ROOT} or \${CLAUDE_PLUGIN_DATA}."
+            exit 1
+          fi
+
+      - name: Scan for secrets
+        run: |
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl -sSfLO "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${archive}"
+          echo "${GITLEAKS_SHA256}  ${archive}" | sha256sum --check
+          tar -xzf "$archive" gitleaks
+          ./gitleaks git --redact --no-banner "$GITHUB_WORKSPACE"

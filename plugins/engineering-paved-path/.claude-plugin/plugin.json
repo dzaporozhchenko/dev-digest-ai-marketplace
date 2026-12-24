@@ -1,0 +1,11 @@
+{
+  "name": "engineering-paved-path",
+  "displayName": "Engineering Paved Path",
+  "version": "0.1.0",
+  "description": "Recommended engineering conventions and practices, packaged as skills.",
+  "author": {
+    "name": "Dmytro Zaporozhchenko"
+  },
+  "homepage": "https://github.com/dzaporozhchenko/dev-digest-ai-marketplace/tree/main/plugins/engineering-paved-path",
+  "repository": "https://github.com/dzaporozhchenko/dev-digest-ai-marketplace"
+}

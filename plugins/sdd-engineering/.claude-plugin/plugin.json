@@ -1,0 +1,11 @@
+{
+  "name": "sdd-engineering",
+  "displayName": "SDD Engineering",
+  "version": "0.1.0",
+  "description": "Spec-driven development workflow: specification, planning, implementation and verification.",
+  "author": {
+    "name": "Dmytro Zaporozhchenko"
+  },
+  "homepage": "https://github.com/dzaporozhchenko/dev-digest-ai-marketplace/tree/main/plugins/sdd-engineering",
+  "repository": "https://github.com/dzaporozhchenko/dev-digest-ai-marketplace"
+}

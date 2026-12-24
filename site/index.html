@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevDigest AI Marketplace</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 48rem; margin: 0 auto; padding: 2rem 1rem; }
+    article { border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); padding: 1rem 0; }
+    h2 { margin: 0; font-size: 1.2rem; }
+    p { margin: .5rem 0; }
+    .meta { opacity: .75; font-size: .9rem; }
+    pre { overflow-x: auto; padding: .75rem; border-radius: 6px; background: color-mix(in srgb, currentColor 8%, transparent); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DevDigest AI Marketplace</h1>
+    <p id="description"></p>
+    <p>Add the marketplace in Claude Code:</p>
+    <pre><code>/plugin marketplace add dzaporozhchenko/dev-digest-ai-marketplace</code></pre>
+  </header>
+  <main id="plugins" aria-live="polite">Loading plugins…</main>
+  <noscript>This catalog needs JavaScript. The plugin list is also in the repository README.</noscript>
+  <script type="module">
+    // textContent only: catalog values must never be parsed as HTML.
+    const el = (tag, text, className) => {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    };
+
+    const main = document.getElementById('plugins');
+    try {
+      const response = await fetch('index.json');
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const catalog = await response.json();
+      document.getElementById('description').textContent = catalog.description;
+
+      main.replaceChildren(...catalog.plugins.map((plugin) => {
+        const card = el('article');
+        const components = [
+          ...plugin.skills.map((name) => `skill ${name}`),
+          ...plugin.agents.map((name) => `agent ${name}`),
+          ...(plugin.hasHooks ? ['hooks'] : []),
+          ...(plugin.hasMcp ? ['MCP servers'] : []),
+        ];
+        const install = el('pre');
+        install.append(el('code', `/plugin install ${plugin.name}@${catalog.name}`));
+        card.append(
+          el('h2', plugin.displayName),
+          el('p', [`v${plugin.version}`, plugin.category].filter(Boolean).join(' · '), 'meta'),
+          el('p', plugin.description),
+          el('p', components.length ? `Contains: ${components.join(', ')}` : 'No components yet.', 'meta'),
+        );
+        if (plugin.dependencies.length) {
+          card.append(el('p', `Requires: ${plugin.dependencies.join(', ')}`, 'meta'));
+        }
+        card.append(install);
+        return card;
+      }));
+    } catch (error) {
+      main.textContent = `Could not load the plugin list (${error.message}).`;
+    }
+  </script>
+</body>
+</html>
