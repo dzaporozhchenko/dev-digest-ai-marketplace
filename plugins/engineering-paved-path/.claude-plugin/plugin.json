@@ -1,11 +1,12 @@
 {
   "name": "engineering-paved-path",
   "displayName": "Engineering Paved Path",
-  "version": "0.1.0",
-  "description": "Recommended engineering conventions and practices, packaged as skills.",
+  "version": "1.0.0",
+  "description": "Recommended engineering practices as skills: React, Next.js, Fastify, Drizzle, PostgreSQL, Zod, TypeScript, testing, security and architecture boundaries.",
   "author": {
     "name": "Dmytro Zaporozhchenko"
   },
   "homepage": "https://github.com/dzaporozhchenko/dev-digest-ai-marketplace/tree/main/plugins/engineering-paved-path",
-  "repository": "https://github.com/dzaporozhchenko/dev-digest-ai-marketplace"
+  "repository": "https://github.com/dzaporozhchenko/dev-digest-ai-marketplace",
+  "license": "MIT"
 }
