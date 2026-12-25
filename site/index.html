@@ -2,68 +2,67 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search Claude Code plugins, skills, agents, hooks and MCP servers.">
   <title>DevDigest AI Marketplace</title>
-  <style>
-    :root { color-scheme: light dark; }
-    body { font: 16px/1.5 system-ui, sans-serif; max-width: 48rem; margin: 0 auto; padding: 2rem 1rem; }
-    article { border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); padding: 1rem 0; }
-    h2 { margin: 0; font-size: 1.2rem; }
-    p { margin: .5rem 0; }
-    .meta { opacity: .75; font-size: .9rem; }
-    pre { overflow-x: auto; padding: .75rem; border-radius: 6px; background: color-mix(in srgb, currentColor 8%, transparent); }
-  </style>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header>
-    <h1>DevDigest AI Marketplace</h1>
-    <p id="description"></p>
-    <p>Add the marketplace in Claude Code:</p>
-    <pre><code>/plugin marketplace add dzaporozhchenko/dev-digest-ai-marketplace</code></pre>
+  <header class="topbar">
+    <a class="brand" href="./" data-nav>
+      <span class="logo" aria-hidden="true">◆</span>
+      <span class="brand-name">DevDigest AI</span>
+      <span class="tag">marketplace</span>
+    </a>
+    <form class="search" role="search" id="header-search">
+      <label class="visually-hidden" for="header-query">Search the catalog</label>
+      <input id="header-query" type="search" autocomplete="off" spellcheck="false" placeholder="Search the catalog…">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <nav aria-label="Site">
+      <a href="./#get-started" data-nav>Get started</a>
+      <a href="https://github.com/dzaporozhchenko/dev-digest-ai-marketplace">GitHub ↗</a>
+      <button id="theme" class="icon-button" type="button" aria-label="Switch between light and dark theme">◐</button>
+    </nav>
   </header>
-  <main id="plugins" aria-live="polite">Loading plugins…</main>
-  <noscript>This catalog needs JavaScript. The plugin list is also in the repository README.</noscript>
-  <script type="module">
-    // textContent only: catalog values must never be parsed as HTML.
-    const el = (tag, text, className) => {
-      const node = document.createElement(tag);
-      if (text) node.textContent = text;
-      if (className) node.className = className;
-      return node;
-    };
 
-    const main = document.getElementById('plugins');
-    try {
-      const response = await fetch('index.json');
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const catalog = await response.json();
-      document.getElementById('description').textContent = catalog.description;
+  <section id="hero" class="hero" hidden>
+    <p class="eyebrow">Plugins · skills · agents</p>
+    <h1>Find the right tool<br>and install it with one command</h1>
+    <p id="description" class="lead"></p>
+    <form class="search search-large" role="search" id="hero-search">
+      <label class="visually-hidden" for="hero-query">Search the catalog</label>
+      <input id="hero-query" type="search" autocomplete="off" spellcheck="false" placeholder="Describe what you need, e.g. “review React components”">
+    </form>
+  </section>
 
-      main.replaceChildren(...catalog.plugins.map((plugin) => {
-        const card = el('article');
-        const components = [
-          ...plugin.skills.map((name) => `skill ${name}`),
-          ...plugin.agents.map((name) => `agent ${name}`),
-          ...(plugin.hasHooks ? ['hooks'] : []),
-          ...(plugin.hasMcp ? ['MCP servers'] : []),
-        ];
-        const install = el('pre');
-        install.append(el('code', `/plugin install ${plugin.name}@${catalog.name}`));
-        card.append(
-          el('h2', plugin.displayName),
-          el('p', [`v${plugin.version}`, plugin.category].filter(Boolean).join(' · '), 'meta'),
-          el('p', plugin.description),
-          el('p', components.length ? `Contains: ${components.join(', ')}` : 'No components yet.', 'meta'),
-        );
-        if (plugin.dependencies.length) {
-          card.append(el('p', `Requires: ${plugin.dependencies.join(', ')}`, 'meta'));
-        }
-        card.append(install);
-        return card;
-      }));
-    } catch (error) {
-      main.textContent = `Could not load the plugin list (${error.message}).`;
-    }
-  </script>
+  <p id="language-hint" class="notice" role="status"></p>
+  <main id="main"><p class="page">Loading the catalog…</p></main>
+
+  <section id="get-started" class="page get-started" hidden>
+    <h2>Get started</h2>
+    <ol class="steps">
+      <li>
+        <h3>Add the marketplace</h3>
+        <p>Registers this catalog in Claude Code. You need to do it once.</p>
+        <div class="command"><code>/plugin marketplace add dzaporozhchenko/dev-digest-ai-marketplace</code><button type="button" data-copy>Copy</button></div>
+      </li>
+      <li>
+        <h3>Install a plugin</h3>
+        <p>Copy the command from any card. Skills, agents, hooks and MCP servers are installed with their plugin.</p>
+      </li>
+      <li>
+        <h3>Update</h3>
+        <p>Refresh the catalog, then update installed plugins in <code>/plugin</code>.</p>
+        <div class="command"><code>/plugin marketplace update dev-digest-ai</code><button type="button" data-copy>Copy</button></div>
+      </li>
+    </ol>
+  </section>
+
+  <p id="toast" class="toast" role="status"></p>
+  <noscript><p class="page">This catalog needs JavaScript. The plugin list is also in the <a href="https://github.com/dzaporozhchenko/dev-digest-ai-marketplace#plugins">repository README</a>.</p></noscript>
 </body>
 </html>

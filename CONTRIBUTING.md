@@ -21,6 +21,8 @@ Create only the directories the plugin uses. Claude Code finds components in the
 - Every `.md` file in `agents/` is loaded as an agent. Keep READMEs out of it.
 - A `CLAUDE.md` in the plugin root is not loaded. Put instructions in a skill.
 - Use `scripts/`, not a top-level `bin/`: claude.ai and Cowork don't install plugins that have one.
+- Don't use `commands/` or declare components in `plugin.json`: the [catalog site](docs/SITE-SPEC.md#build-rules) can't show them, so the build fails.
+- Write everything in English. CI rejects Cyrillic text.
 - Don't use Git LFS. Users would receive pointer files.
 
 ## Manifest fields
