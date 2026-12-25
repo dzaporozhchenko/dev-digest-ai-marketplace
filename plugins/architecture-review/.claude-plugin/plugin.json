@@ -1,11 +1,18 @@
 {
   "name": "architecture-review",
   "displayName": "Architecture Review",
-  "version": "0.1.0",
-  "description": "Reviews code changes against architectural boundaries and conventions.",
+  "version": "1.0.0",
+  "description": "Read-only reviewer agent that checks changes against a project's architectural boundaries.",
   "author": {
     "name": "Dmytro Zaporozhchenko"
   },
   "homepage": "https://github.com/dzaporozhchenko/dev-digest-ai-marketplace/tree/main/plugins/architecture-review",
-  "repository": "https://github.com/dzaporozhchenko/dev-digest-ai-marketplace"
+  "repository": "https://github.com/dzaporozhchenko/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    }
+  ]
 }
