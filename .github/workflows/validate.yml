@@ -75,6 +75,16 @@ jobs:
             exit 1
           fi
 
+      # Matches the UTF-8 bytes of Cyrillic letters, so it doesn't depend on the locale.
+      - name: Reject non-English text
+        run: |
+          status=0
+          LC_ALL=C git grep -nIP '[\xD0-\xD3][\x80-\xBF]' || status=$?
+          if [ "$status" -ne 1 ]; then
+            echo "::error::Cyrillic text found, or the check failed. Everything in this repository must be in English."
+            exit 1
+          fi
+
       - name: Scan for secrets
         run: |
           archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"

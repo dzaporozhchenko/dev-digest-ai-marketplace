@@ -2,7 +2,7 @@
 
 A static, searchable catalog of everything in the marketplace, published to GitHub Pages.
 
-> **Status:** draft for review. The deployed page still only lists plugins; search and the features below are not implemented.
+> **Status:** v1 implemented.
 
 ## Goal
 
@@ -36,7 +36,7 @@ Hooks and MCP servers have no description of their own, so their cards say which
 
 ## Index
 
-`scripts/build-index.mjs` already checks the catalog and writes `site/index.json`. Extend it to collect artifacts. The file stays generated and uncommitted.
+`scripts/build-index.mjs` checks the catalog, collects the artifacts and writes `site/index.json`. The file is generated and not committed.
 
 ```json
 {
@@ -79,17 +79,17 @@ The build fails, and so does CI, when:
 - a skill or agent has no `description`
 - frontmatter uses syntax the parser doesn't support
 - two artifacts have the same `id`
-- a plugin has components the index doesn't cover: a `commands/` directory, components declared in `plugin.json`, or `hooks` in skill frontmatter. Otherwise the trust panel would be silently incomplete.
+- a plugin has components the index doesn't cover: a `commands/` directory, components declared in `plugin.json` or `marketplace.json`, or `hooks` in skill frontmatter. Otherwise the trust panel would be silently incomplete.
 
-**Frontmatter.** Node.js has no YAML parser. Read only top-level keys, with plain or quoted strings, `>` and `|` blocks, and lists. Ignore the contents of unknown keys. This avoids adding a dependency to the script that publishes the site.
+**Frontmatter.** Node.js has no YAML parser. `scripts/frontmatter.mjs` reads only top-level keys, with plain or quoted strings, `>` and `|` blocks, and lists. It ignores the contents of unknown keys. This avoids adding a dependency to the script that publishes the site.
 
 **MCP secrets.** Index only an MCP server's name, command, arguments and URL. Never copy `env` or `headers`.
 
-**English check.** Add a step to `validate.yml` that fails when any tracked text file contains Cyrillic characters.
+**English check.** `validate.yml` fails when any tracked text file contains Cyrillic characters.
 
 ## Search
 
-`site/search.js` exports a pure function that takes the index and a query and returns ranked results, so it can be tested without a browser.
+`site/search.js` splits the index into words once, then ranks artifacts for each query. It doesn't use the DOM, so it can be tested without a browser.
 
 ### Query
 
@@ -100,7 +100,7 @@ The build fails, and so does CI, when:
 ### Matching
 
 - A query word matches any word that starts with it: `valid` finds `validation`.
-- Before matching, remove a final `ing`, `ed`, `es` or `s` if at least four letters remain: `testing` finds `tests`.
+- Before matching, remove a final `ing`, `ed` or `es` if at least four letters remain, or a final `s` if at least three remain: `testing` finds `tests`, and `keys` finds `key`.
 - Words of one or two characters must match exactly.
 
 ### Ranking
@@ -126,7 +126,8 @@ If the query contains letters outside `a-z`, show "Search works in English only"
 
 ### List
 
-- A labelled search field, focused with `/`. Results update while typing.
+- The home page has a large search field, the number of artifacts of each type, all cards and the installation steps. Typing switches to the results, with the field in the page header.
+- `/` focuses the search field. Results update while typing.
 - Type and category filters, combined with the query. Show the number of results.
 - With no query, list all artifacts, plugins first.
 
@@ -138,7 +139,7 @@ Skills, agents, hooks and MCP servers are installed with their plugin, so their 
 /plugin install <plugin>@dev-digest-ai
 ```
 
-The command that adds the marketplace is shown once, in the page header, with its own copy button.
+The command that adds the marketplace is shown once, under **Get started** on the home page, with its own copy button.
 
 ### Detail view
 
@@ -182,19 +183,22 @@ Typing replaces the current history entry. Opening an artifact adds one, so Back
 - **Privacy:** no tracking. Queries never leave the browser unless the user opens the issue link.
 - **Safety:** insert catalog values and URL parameters as text, never as HTML. Set a Content Security Policy that allows only the site's own files.
 - **Accessibility:** everything works with a keyboard, the number of results is announced to screen readers, and opening an artifact moves focus to its heading.
-- **Display:** works at 320 px width and in light and dark themes.
+- **Display:** works at 320 px width and in light and dark themes. Follows the system theme until the visitor picks one.
 - **Errors:** show a message when the index can't be loaded. If copying fails, select the command so that the user can copy it.
 - **Size:** the build prints the gzipped index size. Move `text` to separate files if it exceeds 1 MB.
 
 ## Files
 
-| File | Change |
+| File | Purpose |
 | :- | :- |
-| `scripts/build-index.mjs` | Collect artifacts, apply the build rules |
-| `scripts/build-index.test.mjs` | New: tests with a temporary fixture marketplace |
-| `scripts/search.test.mjs` | New: search tests |
-| `site/index.html` | New markup, Content Security Policy |
-| `site/style.css`, `site/app.js`, `site/search.js` | New |
+| `scripts/build-index.mjs` | Collects artifacts, applies the build rules |
+| `scripts/frontmatter.mjs` | Reads skill and agent frontmatter |
+| `scripts/build-index.test.mjs` | Build tests with a temporary fixture marketplace |
+| `scripts/search.test.mjs` | Search tests |
+| `site/index.html`, `site/style.css` | Page shell, Content Security Policy, styles |
+| `site/app.js` | URL state and views |
+| `site/search.js` | Search, ranking and excerpts |
+| `site/theme.js` | Applies the saved theme before the page is drawn |
 | `.github/workflows/validate.yml` | English check, tests |
 
 ## Acceptance criteria
