@@ -1,7 +1,7 @@
 {
   "name": "sdd-engineering",
   "displayName": "SDD Engineering",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Spec-driven development: agents that write specs and plans, implement them and verify the result, and a skill that runs the whole plan.",
   "author": {
     "name": "Dmytro Zaporozhchenko"

@@ -44,7 +44,18 @@ claude plugin update <plugin>@dev-digest-ai
 | Latest | `main` | `/plugin marketplace add dzaporozhchenko/dev-digest-ai-marketplace` |
 | Stable | `stable` | `/plugin marketplace add dzaporozhchenko/dev-digest-ai-marketplace#stable` |
 
-The `stable` branch doesn't exist yet. Create it from `main` when the first plugin reaches `1.0.0`, and promote tested versions with a pull request from `main` to `stable`.
+`stable` stays on the last proven release. Promote a tested version with a pull request from `main` to `stable`.
+
+To go from latest back to stable, for example when a new version causes problems, run this in the project:
+
+```bash
+claude plugin marketplace remove dev-digest-ai --scope project
+claude plugin marketplace add dzaporozhchenko/dev-digest-ai-marketplace#stable --scope project
+claude plugin install sdd-engineering@dev-digest-ai --scope project
+claude plugin list --json
+```
+
+Then restart Claude Code. Without `--scope project`, the commands apply to all your projects.
 
 Both channels use the marketplace name `dev-digest-ai`, so a user can have only one of them at a time.
 
