@@ -1,11 +1,26 @@
 {
   "name": "sdd-engineering",
   "displayName": "SDD Engineering",
-  "version": "0.1.0",
-  "description": "Spec-driven development workflow: specification, planning, implementation and verification.",
+  "version": "1.0.0",
+  "description": "Spec-driven development: agents that write specs and plans, implement them and verify the result, and a skill that runs the whole plan.",
   "author": {
     "name": "Dmytro Zaporozhchenko"
   },
   "homepage": "https://github.com/dzaporozhchenko/dev-digest-ai-marketplace/tree/main/plugins/sdd-engineering",
-  "repository": "https://github.com/dzaporozhchenko/dev-digest-ai-marketplace"
+  "repository": "https://github.com/dzaporozhchenko/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "research-tools",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "architecture-review",
+      "version": "^1.0.0"
+    }
+  ]
 }
