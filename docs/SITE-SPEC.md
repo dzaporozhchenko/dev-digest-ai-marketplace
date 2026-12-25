@@ -48,6 +48,7 @@ Hooks and MCP servers have no description of their own, so their cards say which
       "displayName": "Research Tools",
       "version": "0.1.0",
       "category": "research",
+      "owner": "Ada Lovelace",
       "dependencies": []
     }
   ],
@@ -143,7 +144,7 @@ The command that adds the marketplace is shown once, under **Get started** on th
 
 ### Detail view
 
-- Name, type, description, plugin, version, category and dependencies
+- Name, type, description, plugin, version, category, owner and dependencies
 - The trust panel
 - The full text, shown as unrendered Markdown, with a link to the rendered file on GitHub
 - For a plugin: links to its other artifacts

@@ -151,7 +151,7 @@ function renderArtifact(id) {
     el('div', { class: 'detail-title' }, badge(artifact.type), el('h1', { tabindex: '-1' }, artifact.name)),
     el('p', { class: 'lead' }, artifact.description),
     el('p', { class: 'mono faint' },
-      [plugin.name, `v${plugin.version}`, plugin.category].filter(Boolean).join(' · ')),
+      [plugin.name, `v${plugin.version}`, plugin.category, `owner: ${plugin.owner}`].filter(Boolean).join(' · ')),
     command(installCommand(plugin.name)),
     trustPanel(artifact),
     plugin.dependencies.length > 0

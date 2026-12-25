@@ -9,10 +9,12 @@ plugins/<plugin-name>/
 ├── .claude-plugin/
 │   └── plugin.json          # required; nothing else goes in this directory
 ├── README.md                # required
+├── CHANGELOG.md             # required; one entry per version
 ├── skills/<skill>/SKILL.md
 ├── agents/<agent>.md
 ├── hooks/hooks.json
 ├── scripts/                 # files called by hooks, skills or MCP servers
+├── evals/<case>/            # test cases for `claude plugin eval`
 └── .mcp.json
 ```
 
@@ -47,9 +49,12 @@ Each plugin also needs an entry in `.claude-plugin/marketplace.json`:
 {
   "name": "my-plugin",
   "source": "./plugins/my-plugin",
-  "category": "engineering"
+  "category": "engineering",
+  "owner": { "name": "Ada Lovelace", "url": "https://github.com/ada" }
 }
 ```
+
+`owner` is the person responsible for the plugin: they review its changes and answer its issues. `owner.name` is required here and appears on the catalog site. Claude Code doesn't know this field in a plugin entry and ignores it, so its strict validation runs on a copy without it.
 
 `source` is relative to the repository root. To rename or remove a released plugin, add its old name to the `renames` map; see [docs/RELEASES.md](docs/RELEASES.md#rename-or-remove-a-plugin).
 
@@ -70,14 +75,13 @@ Each plugin also needs an entry in `.claude-plugin/marketplace.json`:
 
 ## Checks
 
-Requires Node.js and Claude Code. Run from the repository root:
+Requires Node.js, Python 3, `jq` and Claude Code. Run from the repository root:
 
 ```bash
 node scripts/build-index.mjs
 node scripts/release.mjs
 node --test scripts/*.test.mjs
-claude plugin validate . --strict
-claude plugin validate ./plugins/<plugin-name> --strict
+scripts/validate.sh
 ```
 
 Then try the plugin in a session, and run `/reload-plugins` after each edit:
@@ -86,12 +90,20 @@ Then try the plugin in a session, and run `/reload-plugins` after each edit:
 claude --plugin-dir ./plugins/<plugin-name>
 ```
 
-CI runs the same checks on every pull request, installs every plugin, and scans for secrets and absolute user paths.
+If the plugin has dependencies, add a `--plugin-dir` for each of them. Otherwise Claude Code disables the plugin.
+
+CI runs the same checks on every pull request, installs every plugin, and scans for secrets, absolute user paths and references to one project in skills, agents and evals.
+
+To check behavior, run a plugin's evals. They call a model, so they cost money or quota and don't run in CI:
+
+```bash
+scripts/eval.sh <plugin-name> --case <case> --runs 1
+```
 
 ## Pull request checklist
 
 - [ ] The change covers one plugin, or the reason for touching several is explained
-- [ ] `version` is bumped according to [docs/RELEASES.md](docs/RELEASES.md#semver)
+- [ ] `version` is bumped according to [docs/RELEASES.md](docs/RELEASES.md#semver), and `CHANGELOG.md` describes it
 - [ ] `name` matches in the directory, `plugin.json` and `marketplace.json`
 - [ ] The plugin README lists its components, permissions and data access
 - [ ] No secrets, personal data or absolute paths

@@ -16,7 +16,7 @@ Versions below `1.0.0` are unstable: a minor bump may contain breaking changes. 
 
 ## Release a version
 
-1. Bump `version` in the pull request that changes the plugin. Merging to `main` publishes it.
+1. Bump `version` in the pull request that changes the plugin, and add the version to its `CHANGELOG.md`. Merging to `main` publishes it.
 2. After the merge, tag the release from an up-to-date `main`:
 
    ```bash

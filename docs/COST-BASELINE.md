@@ -17,9 +17,9 @@ The figures are Claude Code's estimates and can change between its versions. Com
 
 | Plugin | Version | Always-on | Largest on-invoke | Claude Code | Date |
 | :- | :- | -: | :- | :- | :- |
-| `engineering-paved-path` | 0.1.0 | ~0 | none | 2.1.358 | 2026-12-24 |
-| `research-tools` | 0.1.0 | ~0 | none | 2.1.358 | 2026-12-24 |
-| `architecture-review` | 0.1.0 | ~0 | none | 2.1.358 | 2026-12-24 |
-| `sdd-engineering` | 0.1.0 | ~0 | none | 2.1.358 | 2026-12-24 |
+| `engineering-paved-path` | 1.0.0 | ~1,463 | `typescript-expert`, ~6k | 2.1.358 | 2026-12-25 |
+| `research-tools` | 1.0.0 | ~107 | `researcher`, ~1k | 2.1.358 | 2026-12-25 |
+| `architecture-review` | 1.0.0 | ~119 | `architecture-reviewer`, ~950 | 2.1.358 | 2026-12-25 |
+| `sdd-engineering` | 1.0.0 | ~675 | `implementation-planner`, ~2.1k | 2.1.358 | 2026-12-25 |
 
-Update a plugin's row in the pull request that changes its components or descriptions, and explain any noticeable increase there. Set numeric budgets once the plugins have real content to measure.
+Update a plugin's row in the pull request that changes its components or descriptions, and explain any noticeable increase there. Installing `sdd-engineering` with its dependencies adds about 2,400 tokens to every session.

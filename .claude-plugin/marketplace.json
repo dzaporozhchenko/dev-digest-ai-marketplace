@@ -9,22 +9,38 @@
     {
       "name": "engineering-paved-path",
       "source": "./plugins/engineering-paved-path",
-      "category": "engineering"
+      "category": "engineering",
+      "owner": {
+        "name": "Dmytro Zaporozhchenko",
+        "url": "https://github.com/dzaporozhchenko"
+      }
     },
     {
       "name": "research-tools",
       "source": "./plugins/research-tools",
-      "category": "research"
+      "category": "research",
+      "owner": {
+        "name": "Dmytro Zaporozhchenko",
+        "url": "https://github.com/dzaporozhchenko"
+      }
     },
     {
       "name": "architecture-review",
       "source": "./plugins/architecture-review",
-      "category": "review"
+      "category": "review",
+      "owner": {
+        "name": "Dmytro Zaporozhchenko",
+        "url": "https://github.com/dzaporozhchenko"
+      }
     },
     {
       "name": "sdd-engineering",
       "source": "./plugins/sdd-engineering",
-      "category": "workflow"
+      "category": "workflow",
+      "owner": {
+        "name": "Dmytro Zaporozhchenko",
+        "url": "https://github.com/dzaporozhchenko"
+      }
     }
   ]
 }
