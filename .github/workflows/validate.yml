@@ -24,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0 # release.mjs compares plugins with their tags
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -31,6 +32,12 @@ jobs:
 
       - name: Check catalog consistency
         run: node scripts/build-index.mjs
+
+      - name: Check that changed plugins have a new version
+        run: node scripts/release.mjs
+
+      - name: Test release scripts
+        run: node --test scripts/*.test.mjs
 
       - name: Install Claude Code
         run: npm install --global "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"

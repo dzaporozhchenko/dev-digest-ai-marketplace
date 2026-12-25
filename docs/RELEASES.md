@@ -20,11 +20,13 @@ Versions below `1.0.0` are unstable: a minor bump may contain breaking changes. 
 2. After the merge, tag the release from an up-to-date `main`:
 
    ```bash
-   claude plugin tag plugins/<plugin-name> --dry-run
-   claude plugin tag plugins/<plugin-name> --push
+   node scripts/release.mjs          # list versions that have no tag yet
+   node scripts/release.mjs --push   # tag and push all of them
    ```
 
-This creates the tag `<plugin-name>--v<version>`, which dependency version ranges resolve against. Never move or reuse a tag.
+The script runs `claude plugin tag` for each unreleased version. It refuses to push from another branch or when local `main` differs from `origin/main`, and fails if a plugin changed after its version was tagged. CI runs it without `--push` on every pull request.
+
+Each release gets the tag `<plugin-name>--v<version>`, which dependency version ranges resolve against. Never move or reuse a tag.
 
 ## How users update
 
@@ -50,9 +52,15 @@ Both channels use the marketplace name `dev-digest-ai`, so a user can have only 
 
 Roll forward to a new version with the old content:
 
-1. Revert the bad change.
-2. Set `version` **higher** than the bad release. If `1.3.0` is broken, release the `1.2.0` content as `1.3.1`.
-3. Merge, then tag as usual.
+1. On a new branch, restore the last good version. If `1.3.0` is broken, this stages the `1.2.0` content as `1.3.1`:
+
+   ```bash
+   git fetch --tags
+   node scripts/rollback.mjs <plugin-name> 1.2.0
+   ```
+
+2. Review the staged diff. The whole plugin directory is restored, so any later fix worth keeping must be reapplied.
+3. Merge, then [release](#release-a-version) as usual.
 
 A new version is needed because dependency ranges pick the highest matching tag, and because released versions must not change content. For a security problem, follow [Dangerous release](SECURITY.md#dangerous-release).
 
