@@ -36,18 +36,14 @@ jobs:
       - name: Check that changed plugins have a new version
         run: node scripts/release.mjs
 
-      - name: Test release scripts
+      - name: Test scripts
         run: node --test scripts/*.test.mjs
 
       - name: Install Claude Code
         run: npm install --global "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
 
       - name: Validate marketplace and plugins
-        run: |
-          claude plugin validate . --strict
-          for dir in plugins/*/; do
-            claude plugin validate "$dir" --strict
-          done
+        run: scripts/validate.sh
 
       # Validation does not catch everything that breaks an install.
       - name: Install every plugin
@@ -72,6 +68,13 @@ jobs:
         run: |
           if grep -rnE '(^|[^A-Za-z0-9._-])/(Users|home)/[A-Za-z0-9._-]+|[A-Za-z]:\\+Users\\' plugins .claude-plugin; then
             echo "::error::Absolute paths found. Use \${CLAUDE_PLUGIN_ROOT} or \${CLAUDE_PLUGIN_DATA}."
+            exit 1
+          fi
+
+      - name: Reject references to one project
+        run: |
+          if grep -rnIiE 'dev-?digest|reviewer-core|\.claude/(skills|agents)/' plugins/*/skills plugins/*/agents plugins/*/evals; then
+            echo "::error::Skills, agents and evals must work in any project. Remove the references above."
             exit 1
           fi
 

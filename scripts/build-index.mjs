@@ -163,6 +163,9 @@ const plugins = marketplace.plugins.flatMap((entry) => {
   if (!manifest.description) {
     errors.push(`${entry.name}: plugin.json description is missing`);
   }
+  if (!entry.owner?.name) {
+    errors.push(`${entry.name}: owner.name is missing in marketplace.json`);
+  }
   if ('version' in entry) {
     errors.push(`${entry.name}: set version in plugin.json only, not in marketplace.json`);
   }
@@ -210,6 +213,7 @@ const plugins = marketplace.plugins.flatMap((entry) => {
     displayName,
     version: manifest.version,
     category: entry.category ?? null,
+    owner: entry.owner?.name ?? null,
     dependencies: (manifest.dependencies ?? []).map((dep) =>
       typeof dep === 'string' ? dep : dep.name,
     ),

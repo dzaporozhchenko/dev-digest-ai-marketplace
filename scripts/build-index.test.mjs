@@ -12,7 +12,7 @@ const manifest = { name: 'demo', version: '1.0.0', description: 'Demo plugin.' }
 const files = {
   '.claude-plugin/marketplace.json': JSON.stringify({
     name: 'fixture',
-    plugins: [{ name: 'demo', source: './plugins/demo', category: 'test' }],
+    plugins: [{ name: 'demo', source: './plugins/demo', category: 'test', owner: { name: 'Ada' } }],
   }),
   'plugins/demo/.claude-plugin/plugin.json': JSON.stringify(manifest),
   'plugins/demo/README.md': '# Demo',
@@ -48,6 +48,7 @@ test('collects every artifact type without secrets', (t) => {
   assert.equal(result.status, 0, result.stderr);
   const json = result.readIndex();
   assert.doesNotMatch(json, /hidden-/);
+  assert.equal(JSON.parse(json).plugins[0].owner, 'Ada');
 
   const byId = Object.fromEntries(JSON.parse(json).artifacts.map((item) => [item.id, item]));
   assert.deepEqual(Object.keys(byId), [
@@ -61,6 +62,11 @@ test('collects every artifact type without secrets', (t) => {
 });
 
 const broken = {
+  'missing owner': [
+    '.claude-plugin/marketplace.json',
+    JSON.stringify({ name: 'fixture', plugins: [{ name: 'demo', source: './plugins/demo' }] }),
+    'demo: owner.name is missing',
+  ],
   'missing description': ['plugins/demo/agents/helper.md', '---\nname: helper\n---\n'],
   'missing frontmatter': ['plugins/demo/agents/README.md', '# Agents'],
   'unsupported frontmatter': ['plugins/demo/agents/helper.md', '---\nname: helper\ndescription: {a: b}\n---\n'],
