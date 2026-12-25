@@ -34,14 +34,15 @@ If there is no plan path, ask for it. Don't guess.
 2. If its status isn't approved and the user hasn't approved it in this conversation, ask. Show the commands from the `checks` block, because they will run on the user's machine. After approval, set `Status: approved <date>` in the plan, so that the agents don't question it.
 3. Look at `git status`. If there are unrelated uncommitted changes, tell the user that they will be part of the review, and ask whether to continue.
 4. Note the current commit (`git rev-parse HEAD`). It is the **base** for the review.
-5. Group the steps into phases: a step belongs to the first phase after everything it depends on. In one phase, steps that share a file run one after another.
-6. Tell the user the order in one line, for example `S1 → (S2, S3) → S4, up to 3 fix rounds`.
+5. Group the steps into packages. If S2 depends only on S1, and nothing else depends on S1, they belong to one package, and so on along the chain. Separate agents would only read the same code again.
+6. Order the packages into phases: a package belongs to the first phase after everything it depends on. In one phase, packages that share a file run one after another.
+7. Tell the user the order in one line, with packages in brackets, for example `[S1] → ([S2, S3], [S4]) → [S5], up to 3 fix rounds`.
 
 ## 2. Implement
 
 **Single:** start one `sdd-engineering:implementer` with the plan path and mode `single`.
 
-**Multi:** for each phase, start one `sdd-engineering:implementer` per step, all in one message. Give each the plan path, mode `multi`, its step IDs, and the files the others are changing. Wait for the whole phase before the next one.
+**Multi:** for each phase, start one `sdd-engineering:implementer` per package, all in one message. Give each the plan path, mode `multi`, its step IDs, and the files the others are changing. Wait for the whole phase before the next one.
 
 If an agent reports `BLOCKED`, or a failed step that others depend on, don't continue past it. Answer from the plan if you can, otherwise ask the user.
 

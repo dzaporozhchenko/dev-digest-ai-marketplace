@@ -99,7 +99,7 @@ You can start in the middle. A clear ticket can go directly to the planner, and 
 
 Every agent works from the plan file, so it is worth reading. Two parts matter most:
 
-- **Steps** name their files, dependencies, skills and when they are done. In `multi` mode, steps with different files run at the same time.
+- **Steps** name their files, dependencies, skills and when they are done. In `multi` mode, steps with different files run at the same time, and a chain of dependent steps goes to one implementer.
 - **Checks** is a block of commands that `run-plan` executes:
 
   ````markdown
