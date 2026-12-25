@@ -356,7 +356,8 @@ for (const id of ['header-search', 'hero-search']) {
 }
 
 try {
-  const response = await fetch('index.json');
+  // GitHub Pages lets browsers reuse files for 10 minutes. Always ask whether the index changed.
+  const response = await fetch('index.json', { cache: 'no-cache' });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   catalog = await response.json();
   prepared = prepare(catalog);
