@@ -46,16 +46,17 @@ claude plugin update <plugin>@dev-digest-ai
 
 `stable` stays on the last proven release. Promote a tested version with a pull request from `main` to `stable`.
 
-To go from latest back to stable, for example when a new version causes problems, run this in the project:
+To switch a project from latest to stable, for example when a new version causes problems, run:
 
 ```bash
-claude plugin marketplace remove dev-digest-ai --scope project
 claude plugin marketplace add dzaporozhchenko/dev-digest-ai-marketplace#stable --scope project
-claude plugin install sdd-engineering@dev-digest-ai --scope project
+claude plugin update sdd-engineering@dev-digest-ai --scope project
 claude plugin list --json
 ```
 
-Then restart Claude Code. Without `--scope project`, the commands apply to all your projects.
+Then restart Claude Code. To switch to latest, use the same commands without `#stable`. Repeat the update for every plugin that has a different version in the other channel.
+
+Don't run `claude plugin marketplace remove` to switch: it uninstalls the marketplace's plugins from all your projects.
 
 Both channels use the marketplace name `dev-digest-ai`, so a user can have only one of them at a time.
 
